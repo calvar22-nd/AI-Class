@@ -36,6 +36,12 @@ function Home() {
     event.preventDefault();
     const normalizedQuestion = question.trim().replace(/\?$/, '').trim().toLowerCase();
 
+    if (!normalizedQuestion) {
+      setResponse('Please enter a job-related question.');
+      setSource('');
+      return;
+    }
+
     if (normalizedQuestion === 'what happened during the previous service visit') {
       setResponse(
         'The previous technician reported intermittent communication loss between RTU-3 and the BAS controller. Wiring connections were checked, and further controller diagnostics were recommended.',
@@ -52,7 +58,7 @@ function Home() {
       return;
     }
 
-    setResponse('Please enter a job-related question.');
+    setResponse('That question is not part of this MVP. Please try another question.');
     setSource('');
   }
 
