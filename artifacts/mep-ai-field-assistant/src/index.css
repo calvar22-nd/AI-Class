@@ -540,6 +540,63 @@
   outline-offset: 2px;
 }
 
+.question-suggestions {
+  margin-top: 16px;
+}
+
+.suggestion-heading {
+  margin: 0 0 8px;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.question-chip {
+  max-width: 100%;
+  padding: 7px 10px;
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card));
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.question-chip:hover {
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.4);
+  background: hsl(var(--primary) / 0.045);
+}
+
+.question-chip:focus-visible {
+  outline: 3px solid hsl(var(--primary) / 0.22);
+  outline-offset: 2px;
+}
+
+.question-suggestions--clarification .question-chip {
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.25);
+  background: hsl(var(--primary) / 0.06);
+  font-weight: 600;
+}
+
+.question-suggestions--clarification .question-chip:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  background: hsl(var(--primary) / 0.12);
+}
+
 .answer-stack {
   display: grid;
   gap: 17px;
@@ -582,6 +639,22 @@
   color: hsl(var(--muted-foreground));
   font-size: 12px;
   font-style: italic;
+}
+
+.inline-citation {
+  margin-left: 2px;
+  color: hsl(var(--primary));
+  font-size: 0.78em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.response-citation {
+  margin: 8px 2px 0;
+  color: hsl(var(--primary));
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .source-copy {

@@ -6,6 +6,10 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import {
+  answerJobQuestion,
+  type ResponseMode,
+} from '@/lib/answer-flow';
+import {
   Activity,
   Building2,
   CalendarDays,
@@ -27,39 +31,101 @@ import {
 
 const queryClient = new QueryClient();
 
+type QuestionOption = {
+  label: string;
+  question: string;
+};
+
+const exampleQuestions: QuestionOption[] = [
+  {
+    label: 'What happened during the previous service visit?',
+    question: 'What happened during the previous service visit?',
+  },
+  {
+    label: 'What issue was reported with RTU-3?',
+    question: 'What issue was reported with RTU-3?',
+  },
+  {
+    label: 'What should I check?',
+    question: 'What should I check?',
+  },
+];
+
+const clarificationQuestions: QuestionOption[] = [
+  {
+    label: 'BAS communication issue',
+    question: 'What information is available about the BAS communication issue?',
+  },
+  {
+    label: 'Wiring',
+    question: 'What was checked regarding the wiring?',
+  },
+  {
+    label: 'Rooftop unit',
+    question: 'What information is available about RTU-3?',
+  },
+];
+
+function QuestionChips({
+  title,
+  questions,
+  onSelect,
+  variant,
+}: {
+  title: string;
+  questions: QuestionOption[];
+  onSelect: (question: string) => void;
+  variant: 'examples' | 'clarification' | 'suggested';
+}) {
+  return (
+    <div
+      className={`question-suggestions question-suggestions--${variant}`}
+      role="group"
+      aria-label={title}
+    >
+      <p className="suggestion-heading">{title}</p>
+      <div className="suggestion-list">
+        {questions.map((item) => (
+          <button
+            className="question-chip"
+            key={item.label}
+            type="button"
+            onClick={() => onSelect(item.question)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function renderResponse(text: string) {
+  return text.split(/(\[1\])/g).map((part, index) =>
+    part === '[1]' ? (
+      <sup className="inline-citation" key={index} aria-label="Source 1">
+        [1]
+      </sup>
+    ) : (
+      part
+    ),
+  );
+}
+
 function Home() {
   const [question, setQuestion] = useState('');
   const [response, setResponse] = useState('');
   const [source, setSource] = useState('');
+  const [citation, setCitation] = useState('');
+  const [responseMode, setResponseMode] = useState<ResponseMode | null>(null);
 
   function handleAsk(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const normalizedQuestion = question.trim().replace(/\?$/, '').trim().toLowerCase();
-
-    if (!normalizedQuestion) {
-      setResponse('Please enter a job-related question.');
-      setSource('');
-      return;
-    }
-
-    if (normalizedQuestion === 'what happened during the previous service visit') {
-      setResponse(
-        'The previous technician reported intermittent communication loss between RTU-3 and the BAS controller. Wiring connections were checked, and further controller diagnostics were recommended.',
-      );
-      setSource('Previous Service Note — October 6, 2026');
-      return;
-    }
-
-    if (normalizedQuestion === 'what should i check') {
-      setResponse(
-        'Could you clarify whether you are asking about the BAS communication issue, the wiring, or the rooftop unit itself?',
-      );
-      setSource('No source selected — clarification required.');
-      return;
-    }
-
-    setResponse('That question is not part of this MVP. Please try another question.');
-    setSource('');
+    const result = answerJobQuestion(question);
+    setResponse(result.response);
+    setSource(result.source);
+    setCitation(result.citation ?? '');
+    setResponseMode(result.responseMode ?? null);
   }
 
   return (
@@ -169,7 +235,8 @@ function Home() {
                 </div>
                 <p>
                   <strong>Ask about this service call</strong>
-                  Get a concise response with its supporting source when available.
+                  Ask a question about the current service record. You can try one
+                  of the examples below.
                 </p>
               </div>
 
@@ -196,6 +263,13 @@ function Home() {
                 </div>
               </form>
 
+              <QuestionChips
+                title="Example questions"
+                questions={exampleQuestions}
+                onSelect={setQuestion}
+                variant="examples"
+              />
+
               <div className="answer-stack" aria-live="polite">
                 <section className="answer-block" aria-labelledby="response-heading">
                   <h3 className="section-label" id="response-heading">
@@ -206,8 +280,29 @@ function Home() {
                     className={`response-copy${response ? '' : ' is-empty'}`}
                     data-testid="text-ai-response"
                   >
-                    {response || 'Your response will appear here.'}
+                    {response ? renderResponse(response) : 'Your response will appear here.'}
                   </p>
+                  {citation && (
+                    <p className="response-citation" data-testid="text-inline-source">
+                      {citation}
+                    </p>
+                  )}
+                  {responseMode === 'clarification' && (
+                    <QuestionChips
+                      title="Choose what you mean"
+                      questions={clarificationQuestions}
+                      onSelect={setQuestion}
+                      variant="clarification"
+                    />
+                  )}
+                  {responseMode === 'unsupported' && (
+                    <QuestionChips
+                      title="Try one of these questions"
+                      questions={exampleQuestions}
+                      onSelect={setQuestion}
+                      variant="suggested"
+                    />
+                  )}
                 </section>
                 <section className="answer-block" aria-labelledby="source-heading">
                   <h3 className="section-label" id="source-heading">
