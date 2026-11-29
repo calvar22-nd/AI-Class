@@ -1,4 +1,4 @@
-# AI-Use Disclosure
+# Final AI-Use Disclosure
 
 ## 1. Tools Used
 
@@ -264,3 +264,17 @@ However, I remained responsible for:
 - Verifying the final prototype behavior
 
 AI functioned as a development assistant within a process directed and evaluated by me.
+
+## Final Submission Update
+
+For the final submission, I used ChatGPT to help organize and draft the Final Product Requirements Document (PRD) and the Implementation and Ethics Write-Up based on my previous project documentation, evaluation results, peer feedback, and course materials.
+
+AI assistance helped improve the structure, clarity, English wording, and consistency of the documents with the final assignment requirements.
+
+The product decisions, development priorities, prototype scope, and evaluation evidence remained based on my project work and previous checkpoint activities.
+
+I decided to retain the existing prototype without additional technical development, focusing instead on interpreting the available evidence, explaining the product limitations, and reflecting on the ethical implications of a future AI implementation.
+
+The submitted prototype continues to use simulated AI behavior with predefined sample information. No live generative AI model or external AI API has been integrated.
+
+I remain responsible for reviewing the final documentation, verifying its accuracy, and ensuring that it accurately represents my work, decisions, and learning throughout the course.
