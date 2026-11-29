@@ -218,3 +218,4 @@ Throughout the project, I prioritized the central user experience, incorporated 
 The current prototype provides early evidence that this interaction is worth exploring further. Its main contribution is demonstrating how a field assistant could support technicians through accessible information, transparent sources, and clear communication of limitations.
 
 Further development and testing would be necessary to establish its technical reliability and operational value.
+
