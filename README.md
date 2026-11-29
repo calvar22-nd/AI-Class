@@ -23,7 +23,7 @@ The product explores whether AI-assisted information retrieval can reduce the ef
 | Peer Feedback and Product Decisions | [View document](revision.md) |
 | Final AI-Use Disclosure | [View document](ai-use-disclosure.md) |
 | Working Prototype | [Open Replit application](https://mep-ai-field-assistant.replit.app) |
-| Product Demo Video | [Watch video on Google Drive](https://drive.google.com/file/d/1bdc3ZujeVbWianr4kQNyMcZrynqWJLD4/view?usp=sharing) |
+| Product Demo Video | [Watch video on Google Drive](https://drive.google.com/file/d/1k_4XVGyPRRYbquiPrAUj8htwc5grf92u/view?usp=share_link) |
 
 ## Primary User
 
@@ -110,7 +110,7 @@ Additional risks, trade-offs, safeguards, and ethical considerations are discuss
 
 ## Demo Video
 
-[Watch the MEP AI Field Assistant product demo](https://drive.google.com/file/d/1bdc3ZujeVbWianr4kQNyMcZrynqWJLD4/view?usp=sharing)
+[Watch the MEP AI Field Assistant product demo](https://drive.google.com/file/d/1k_4XVGyPRRYbquiPrAUj8htwc5grf92u/view?usp=share_link)
 
 The video demonstrates the central user interaction, improvements based on peer feedback, source transparency, simulated AI behavior, safeguards, and remaining limitations.
 
