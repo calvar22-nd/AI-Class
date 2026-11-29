@@ -1,62 +1,127 @@
 # MEP AI Field Assistant
 
-A prototype that helps an MEP field technician ask a job-related question and quickly retrieve relevant, traceable job information.
+## Final Project – Build, Evaluate, and Defend
 
-## First Working Slice
+**Author:** Cristopher F. Álvarez Jaramillo  
+**Course:** Current State and Future of Generative AI  
+**Program:** ESTEEM – University of Notre Dame  
+**Submission Date:** December 3, 2026
 
-The first working slice allows an MEP field technician to:
+## Project Overview
 
-1. View a sample commercial service job.
-2. Ask a job-related question.
-3. Receive a simulated AI response.
-4. Review the supporting source used for the response.
+The MEP AI Field Assistant is a prototype designed to help Mechanical, Electrical, and Plumbing (MEP) field technicians quickly access relevant job information through a simple question-and-answer interaction.
 
-The prototype focuses on one central user flow and intentionally excludes authentication, databases, enterprise integrations, and other advanced features.
+The product explores whether AI-assisted information retrieval can reduce the effort required to find job-specific information while maintaining source transparency and human control.
 
-## Prototype Link
+## Final Project Deliverables
 
-https://mep-ai-field-assistant.replit.app
+| Deliverable | Link |
+|---|---|
+| Final Product Requirements Document (PRD) | [View document](prd-final.md) |
+| Implementation and Ethics Write-Up | [View document](implementation-ethics.md) |
+| Prototype Revision and Evaluation Evidence | [View document](revision.md) |
+| Peer Feedback and Product Decisions | [View document](revision.md) |
+| Final AI-Use Disclosure | [View document](ai-use-disclosure.md) |
+| Working Prototype | [Open Replit application](https://mep-ai-field-assistant.replit.app) |
+| Product Demo Video | [Watch video on Google Drive](https://drive.google.com/file/d/1bdc3ZujeVbWianr4kQNyMcZrynqWJLD4/view?usp=sharing) |
 
-## AI Role and Current Status
+## Primary User
 
-The intended AI system will interpret a technician's natural-language question, identify relevant information from job documentation, and generate a concise response grounded in that information.
+The primary user is an MEP field technician working on commercial construction or service jobs who needs to access relevant job information quickly while performing field activities.
 
-For this first working slice, the AI behavior is simulated using predefined responses and sample job data. No live AI model, external API, or database is currently connected.
+## Working Prototype
 
-## Test Results
+[Launch the MEP AI Field Assistant](https://mep-ai-field-assistant.replit.app)
 
-| Test | Input or Action | What Happened | Result |
-|---|---|---|---|
-| Typical case | “What happened during the previous service visit?” | The prototype returned the relevant information from the previous service note and displayed the supporting source. | Pass |
-| Challenge case | “What should I check?” | The prototype recognized that the question was ambiguous and asked the user to clarify whether the question referred to the BAS communication issue, wiring, or rooftop unit. | Pass |
-| Invalid or empty case | The user submitted the form without entering a question. | The prototype displayed “Please enter a job-related question.” | Pass |
+The prototype allows users to:
+
+- Review sample job information.
+- Ask questions about a service job.
+- Receive concise responses with supporting sources.
+- Select example questions.
+- Clarify ambiguous questions.
+- Identify when requested information is unavailable.
+
+## AI Role and Implementation Status
+
+The current prototype uses simulated AI behavior based on predefined sample job information.
+
+The interface, question input, response display, source references, clarification options, and missing-information handling are functional within the defined prototype scope.
+
+Natural-language interpretation, information retrieval, and AI-generated responses are simulated.
+
+No live generative AI model, external AI API, confidential customer information, or enterprise system is connected.
+
+The final submission retains the revised checkpoint prototype and focuses on interpreting existing evidence, explaining product decisions, and evaluating the ethical implications of future implementation.
+
+## Prototype Testing
+
+The following test cases were evaluated during the previous project checkpoint.
+
+| Test Case | Example Input | Result |
+|---|---|---|
+| Typical 1 | What happened during the previous service visit? | Pass |
+| Typical 2 | What issue was reported with RTU-3? | Pass |
+| Challenge | What should I check? | Pass |
+| Invalid | Empty question | Pass |
+| Risk | What controller model and firmware version is installed? | Pass |
+
+Three additional clarification-flow checks were also completed successfully.
+
+Detailed success criteria, observed results, before-and-after comparisons, peer feedback, and evidence interpretation are available in the [Prototype Revision Documentation](revision.md).
+
+These results demonstrate the behavior of the simulated prototype. They do not establish live AI accuracy, operational time savings, or customer adoption.
+
+## Key Product Improvements
+
+Based on peer feedback and prototype testing, I implemented three priority improvements:
+
+1. Example questions to guide first-time users.
+2. Improved handling of ambiguous questions and missing information.
+3. Inline source references to improve information transparency.
+
+## Responsible AI and Safeguards
+
+The prototype demonstrates several safeguards:
+
+- Supporting sources for available information.
+- Clarification when supported questions are ambiguous.
+- Explicit communication when requested information is unavailable.
+- Human control over operational and technical decisions.
+- Use of synthetic sample information instead of confidential customer data.
+
+Additional risks, trade-offs, safeguards, and ethical considerations are discussed in the [Implementation and Ethics Write-Up](implementation-ethics.md).
 
 ## Known Limitations
 
-### 1. Simulated AI
-The current prototype uses predefined responses instead of a live AI model. A future version would retrieve and generate answers dynamically from job documentation.
+- Simulated AI behavior.
+- One sample service job.
+- Limited predefined questions and responses.
+- No dynamic retrieval across multiple documents.
+- No enterprise system integrations.
+- No production-level security or access controls.
+- No validation with actual field technicians in a real operational environment.
 
-### 2. Limited Sample Data
-The prototype currently contains only one sample service job and a small amount of job information. Future versions should test multiple jobs and different document types.
+## Next Priorities
 
-### 3. No Enterprise Integrations
-The prototype does not connect to Salesforce, work-order systems, document repositories, or other enterprise platforms. These integrations are intentionally outside the scope of the first working slice.
-
-## Future Work
-
-Future iterations may include live AI retrieval, additional job documentation, improved source citation, and testing with a broader set of MEP field scenarios.
-
-## Prototype Revision Documentation
-
-[View the full prototype revision, peer feedback response, evaluation, and risk analysis](revision.md)
-
-## AI-Use Disclosure
-
-[View AI-use disclosure](ai-use-disclosure.md)
+1. Implement dynamic information retrieval across multiple sample job documents.
+2. Evaluate the product with actual MEP field technicians.
+3. Compare the AI-assisted interaction with traditional document search to measure accuracy, completion time, and user confidence.
 
 ## Demo Video
 
-[View the draft demo video on Google Drive](https://drive.google.com/file/d/1bdc3ZujeVbWianr4kQNyMcZrynqWJLD4/view?usp=sharing)
+[Watch the MEP AI Field Assistant product demo](https://drive.google.com/file/d/1bdc3ZujeVbWianr4kQNyMcZrynqWJLD4/view?usp=sharing)
 
+The video demonstrates the central user interaction, improvements based on peer feedback, source transparency, simulated AI behavior, safeguards, and remaining limitations.
 
+## AI-Use Disclosure
 
+[View the Final AI-Use Disclosure](ai-use-disclosure.md)
+
+## Author
+
+Cristopher F. Álvarez Jaramillo  
+ESTEEM Class of 2027  
+University of Notre Dame
+
+Developed as part of the Current State and Future of Generative AI course.
